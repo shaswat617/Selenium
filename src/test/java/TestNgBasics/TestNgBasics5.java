@@ -1,6 +1,10 @@
+package TestNgBasics;
+
 import org.testng.annotations.*;
 
-public class TestNgBasics3 {
+//check execution flow after giving two test annotation - use alphabetical order execution.
+
+public class TestNgBasics5 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -13,18 +17,22 @@ public class TestNgBasics3 {
     public void enterUrl(){
         System.out.println("@BeforeClass - Enter Url");
     }
-//    @BeforeMethod //4
-//    public void login(){
-//        System.out.println("@BeforeMethod - login to app");
-//    }
+    @BeforeMethod //4
+    public void login(){
+        System.out.println("@BeforeMethod - login to app");
+    }
     @Test //5
     public void titleTest(){
-        System.out.println("@Test - Test the title of the page");
+        System.out.println("@titleTest -  check title of yor app");
     }
-//    @AfterMethod //6
-//    public void logout(){
-//        System.out.println("@AfterMethod - logout from app");
-//    }
+    @Test
+    public void nextTestMethod(){
+        System.out.println("@nextTestMethod - Check next new condition in your app");
+    }
+    @AfterMethod //6
+    public void logout(){
+        System.out.println("@AfterMethod - logout from app");
+    }
     @AfterClass //7
     public void deleteAllCookies() {
         System.out.println("@AfterClass - Delete all cookies ");
@@ -37,5 +45,4 @@ public class TestNgBasics3 {
     public void generateReport(){
         System.out.println("@AfterSuite - Generate Test Report");
     }
-
 }

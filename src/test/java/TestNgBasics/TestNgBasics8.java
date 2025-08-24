@@ -1,6 +1,10 @@
+package TestNgBasics;
+
 import org.testng.annotations.*;
 
-public class TestNgBasics1 {
+//check execution flow after giving many test annotation and mention some priority in that - output shown according to priority .
+
+public class TestNgBasics8 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -17,9 +21,21 @@ public class TestNgBasics1 {
     public void login(){
         System.out.println("@BeforeMethod - login to app");
     }
-    @Test //5
+    @Test(priority = 3) //5
     public void titleTest(){
-        System.out.println("@Test - Test the title of the page");
+        System.out.println("@titleTest1 and p3 -  check title of yor app");
+    }
+    @Test(priority = 1)
+    public void titleTest2(){
+        System.out.println("@titleTest2 and p1 -  check title of yor app");
+    }
+    @Test
+    public void titleTest3(){
+        System.out.println("@titleTest3 and p0 by default-  check title of yor app");
+    }
+    @Test(priority = 2)
+    public void titleTest4(){
+        System.out.println("@titleTest4 and p2 -  check title of yor app");
     }
     @AfterMethod //6
     public void logout(){
@@ -37,5 +53,5 @@ public class TestNgBasics1 {
     public void generateReport(){
         System.out.println("@AfterSuite - Generate Test Report");
     }
-
 }
+

@@ -1,4 +1,5 @@
-import java.io.File;
+package DataProviderDemo1;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 
@@ -78,7 +79,7 @@ public class ExcelReader {
 
     // Test the methods
     public static void main(String[] args) throws IOException {
-        ExcelReader reader = new ExcelReader("C:\\Users\\user\\Desktop\\FacebookDataSelenium.xlsx");
+        ExcelReader reader = new ExcelReader("/home/rocky/Documents/Selenium/src/test/resources/DataProviderDemo1Data.xlsx");
 
         String sheet = "Sheet1";
         int rowCount = reader.getRowCount(sheet);

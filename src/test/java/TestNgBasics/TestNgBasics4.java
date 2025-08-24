@@ -1,9 +1,11 @@
+package TestNgBasics;
+
 import org.testng.Assert;
 import org.testng.annotations.*;
 
-//check execution flow after giving many test annotation and mention some priority in that - output shown according to priority .
+//testng program using Assert class
 
-public class TestNgBasics8 {
+public class TestNgBasics4 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -20,21 +22,17 @@ public class TestNgBasics8 {
     public void login(){
         System.out.println("@BeforeMethod - login to app");
     }
-    @Test(priority = 3) //5
+    @Test //5
     public void titleTest(){
-        System.out.println("@titleTest1 and p3 -  check title of yor app");
-    }
-    @Test(priority = 1)
-    public void titleTest2(){
-        System.out.println("@titleTest2 and p1 -  check title of yor app");
+        int a= 2;
+        int b = 3;
+        int c = a + b;
+        Assert.assertEquals(c,4);
     }
     @Test
-    public void titleTest3(){
-        System.out.println("@titleTest3 and p0 by default-  check title of yor app");
-    }
-    @Test(priority = 2)
-    public void titleTest4(){
-        System.out.println("@titleTest4 and p2 -  check title of yor app");
+    public void nextTestMethod(){
+        boolean b = false;
+        Assert.assertTrue(b);
     }
     @AfterMethod //6
     public void logout(){
@@ -53,4 +51,3 @@ public class TestNgBasics8 {
         System.out.println("@AfterSuite - Generate Test Report");
     }
 }
-

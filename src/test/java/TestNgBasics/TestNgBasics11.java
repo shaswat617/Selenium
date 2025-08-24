@@ -1,3 +1,5 @@
+package TestNgBasics;
+
 import org.testng.annotations.Test;
 
 /* use dependsOnGroups parameter */

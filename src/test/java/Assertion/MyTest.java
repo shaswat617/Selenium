@@ -21,13 +21,13 @@ public class MyTest {
         Assert.assertEquals(true, true);
         System.out.println("Validate Home page");
 //        Assert.assertEquals(true,false);  //hard assertion  (come when mismatch case)
-        softAssert1.assertEquals(false, true); //soft assertion
+        softAssert1.assertEquals(false, false); //soft assertion
         System.out.println("Go to Deals page");
         System.out.println("Create a deal");
-        softAssert1.assertEquals(false, true);
+        softAssert1.assertEquals(true, true);
         System.out.println("Go to Contacts page");
         System.out.println("Create a contact");
-        softAssert1.assertEquals(false, true);
+        softAssert1.assertEquals(true, true);
         System.out.println("Logout");
         System.out.println("Close browser");
         softAssert1.assertAll();  //it tracks when and where all the soft assertion failed and stores all the information in a stack

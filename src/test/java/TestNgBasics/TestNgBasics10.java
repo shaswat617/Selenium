@@ -1,4 +1,5 @@
-import org.testng.Assert;
+package TestNgBasics;
+
 import org.testng.annotations.*;
 
 //check expected exception,invocationtimeout and invocationcount.

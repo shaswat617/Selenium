@@ -7,11 +7,11 @@
         <parameter name="lastname" value="Mahapatra"/>
         <parameter name="date" value="4"/>
         <classes>
-            <!-<class name="TestNgBasics"/>
-            <class name="TestNgBasics1"/>
-            <class name="TestNgBasics4"/>
-            <class name="TestNgBasics9"/>
-            <class name="TestNgBasics11"/>
+            <!-<class name="TestNgBasics.TestNgBasics"/>
+            <class name="TestNgBasics.TestNgBasics1"/>
+            <class name="TestNgBasics.TestNgBasics4"/>
+            <class name="TestNgBasics.TestNgBasics9"/>
+            <class name="TestNgBasics.TestNgBasics11"/>
             <class name="ParameterTest"/>
             <class name="ParameterTest1"/>
         </classes>

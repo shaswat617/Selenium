@@ -1,7 +1,8 @@
-/* remove @BeforeMethod and @AfterMethod,@AfterClass */
+package TestNgBasics;
 
 import org.testng.annotations.*;
-public class TestNgBasics2 {
+
+public class TestNgBasics1 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -14,22 +15,22 @@ public class TestNgBasics2 {
     public void enterUrl(){
         System.out.println("@BeforeClass - Enter Url");
     }
-//    @BeforeMethod //4
-//    public void login(){
-//        System.out.println("@BeforeMethod - login to app");
-//    }
+    @BeforeMethod //4
+    public void login(){
+        System.out.println("@BeforeMethod - login to app");
+    }
     @Test //5
     public void titleTest(){
         System.out.println("@Test - Test the title of the page");
     }
-//    @AfterMethod //6
-//    public void logout(){
-//        System.out.println("@AfterMethod - logout from app");
-//    }
-//    @AfterClass //7
-//    public void deleteAllCookies() {
-//        System.out.println("@AfterClass - Delete all cookies ");
-//    }
+    @AfterMethod //6
+    public void logout(){
+        System.out.println("@AfterMethod - logout from app");
+    }
+    @AfterClass //7
+    public void deleteAllCookies() {
+        System.out.println("@AfterClass - Delete all cookies ");
+    }
     @AfterTest //8
     public void closeBrowser() {
         System.out.println("@AfterTest - close the browser ");

@@ -1,5 +1,6 @@
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterSuite;
@@ -13,7 +14,7 @@ public class GoogleTest {
 
     @BeforeSuite
     public void setUp(){
-        driver = new EdgeDriver();
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().deleteAllCookies();
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(40));
@@ -29,7 +30,7 @@ public class GoogleTest {
 
     @Test(priority = 2)
     public void logoTest(){
-        boolean b = driver.findElement(By.xpath("//*[name()='svg' and  @class='lnXdpd']")).isDisplayed();
+        boolean b = driver.findElement(By.xpath("//*[name()='img' and  @class='lnXdpd']")).isDisplayed();
         Assert.assertTrue(b);
     }
 

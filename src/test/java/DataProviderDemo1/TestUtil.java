@@ -1,3 +1,5 @@
+package DataProviderDemo1;
+
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -7,7 +9,7 @@ public class TestUtil {
     public static ArrayList<Object[]> getData() {
         ArrayList<Object[]> myData = new ArrayList<>();
         try {
-            reader = new ExcelReader("/home/rocky/Desktop/testdata.xlsx");
+            reader = new ExcelReader("/home/rocky/Documents/Selenium/src/test/resources/DataProviderDemo1Data.xlsx");
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -1,9 +1,8 @@
-import org.testng.Assert;
+package TestNgBasics;
+
 import org.testng.annotations.*;
 
-//check execution flow after giving two test annotation without using @BeforeMethod and @AfterMethod annotation.
-
-public class TestNgBasics6 {
+public class TestNgBasics3 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -22,11 +21,7 @@ public class TestNgBasics6 {
 //    }
     @Test //5
     public void titleTest(){
-        System.out.println("@titleTest -  check title of yor app");
-    }
-    @Test
-    public void nextTestMethod(){
-        System.out.println("@nextTestMethod - Check next new condition in your app");
+        System.out.println("@Test - Test the title of the page");
     }
 //    @AfterMethod //6
 //    public void logout(){
@@ -44,4 +39,5 @@ public class TestNgBasics6 {
     public void generateReport(){
         System.out.println("@AfterSuite - Generate Test Report");
     }
+
 }

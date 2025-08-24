@@ -1,9 +1,10 @@
-import org.testng.Assert;
+package TestNgBasics;
+
 import org.testng.annotations.*;
 
-//testng program using Assert class
+//check execution flow after giving two test annotation without using @BeforeMethod and @AfterMethod annotation.
 
-public class TestNgBasics4 {
+public class TestNgBasics6 {
     @BeforeSuite //1
     public void setUp(){
         System.out.println("@BeforeSuite - Setting System Properties ");
@@ -16,26 +17,22 @@ public class TestNgBasics4 {
     public void enterUrl(){
         System.out.println("@BeforeClass - Enter Url");
     }
-    @BeforeMethod //4
-    public void login(){
-        System.out.println("@BeforeMethod - login to app");
-    }
+//    @BeforeMethod //4
+//    public void login(){
+//        System.out.println("@BeforeMethod - login to app");
+//    }
     @Test //5
     public void titleTest(){
-        int a= 2;
-        int b = 3;
-        int c = a + b;
-        Assert.assertEquals(c,4);
+        System.out.println("@titleTest -  check title of yor app");
     }
     @Test
     public void nextTestMethod(){
-        boolean b = false;
-        Assert.assertTrue(b);
+        System.out.println("@nextTestMethod - Check next new condition in your app");
     }
-    @AfterMethod //6
-    public void logout(){
-        System.out.println("@AfterMethod - logout from app");
-    }
+//    @AfterMethod //6
+//    public void logout(){
+//        System.out.println("@AfterMethod - logout from app");
+//    }
     @AfterClass //7
     public void deleteAllCookies() {
         System.out.println("@AfterClass - Delete all cookies ");
