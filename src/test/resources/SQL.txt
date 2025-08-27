@@ -1,0 +1,323 @@
+SELECT :
+
+Select EmployeeName from Employee; [ Print only one column out of multiple columns in Employee Table]
+
+Select * from Employee; [Print everything in that table]
+
+Select EmployeeName, EmployeeId from Employee; [ Print Name and ID of employees in Employee Table ]
+
+Order in which we would like the entries to appear should be arranged from left to right
+
+Select EmployeeId, EmployeeSalary from Employee; [this will print first employee ID and then their corresponding salary]
+
+------------------------------------------------------------------------------------------
+DISTINCT : 
+
+1 Shaswat 1000
+.
+.
+.
+.
+.
+.
+105 Shaswat 2000
+.
+.
+.
+.
+.
+Print only distinct values of Names
+Select DISTINCT EmployeeName from Employee; [Shaswat's first appearence entry will be printed]
+
+Select Distinct EmployeeName, EmployeeSalary from Employee; [Will print distinct values commonality considered only on basis of EmployeeName and NOT EmployeeSalary]
+
+------------------------------------------------------------------------------------------------
+Count the number of Distinct EmployeeName in Employees Table
+select count(Distinct EmployeeName) from Employee;
+
+------------------------------------------------------------------------------------------------
+WHERE : 
+
+Select * from Employee where ID = 105;
+
+Select * from Employee where EmployeeName = 'Shaswat';
+
+Select * from Employee where ID > 100 and ID < 200; [ 101 to 199 entries will be printed ]
+
+Select * from Employee where ID >= 100; [100 to next all the entries]
+
+Select * from Employee where ID <= 100; [ less than 100 as ID all entries will be printed ]
+
+Select * from Employee where ID between 100 and 200; [101 - 199 entries will be printed ]
+
+Select * from Employee where ID <> 105; [Except 105 ID, all entries will be printed ]
+
+LIKE : 
+
+Select * from Employee where name like 'roop' [ all entries with name having roop string in common will be printed ]
+
+IN : 
+
+Select * from Employee where name in ['roop','das','sethi']; [difference between like and in is we can fetch entries based on multiple arguments ]
+
+------------------------------------------------------------------------------------------------
+
+ORDER BY : 
+
+Select * from Employee order by EmployeeId ASC; [by default sorting is done in ascending order. Hence we can or not mention ASC]
+
+Select * from Employee order by EmployeeId DESC; [ sorting is done in descending order if mentioned specifically at the end]
+
+Select * from Employee order by EmployeeId, EmployeeName; [entries will appear after getting sorting based on EmployeeId and EmployeeName]
+
+Select * from Employee order by EmployeeId ASC, EmployeeName DESC; [entries will appear after getting sorting based on EmployeeId in ascending order and EmployeeName in descending order ]
+
+------------------------------------------------------------------------------------------------
+
+AND : 
+
+Select * from Employee where EmployeeID = 105 AND EmployeeName like 'das';[if both the conditions are met, then only it will print]
+
+Select * from Employee where EmployeeID = 105 AND EmployeeName like 'das' AND EmployeeSalary = 1000;
+
+Select * from Employee where EmployeeID = 105 AND EmployeeName like 'das' AND Employeesalary > 1000;
+
+------------------------------------------------------------------------------------------------
+OR : 
+
+Select * from Employee where EmployeeID = 105 AND (EmployeeName like 'das' OR EmployeeName like 'sethi');
+
+------------------------------------------------------------------------------------------------
+
+NOT : 
+
+Select * from Employee where NOT EmployeeID = 105;
+
+Select * from Employee where NOT EmployeeName = 'Shaswat';
+
+Select * from Employee where EmployeeName NOT like 'Shaswat';
+
+Select * from Employee where EmployeeID NOT between 100 and 200;
+
+Select * from Employee where EmployeeName NOT IN ['swaroop','shaswat'];
+
+------------------------------------------------------------------------------------------------
+
+INSERT INTO : 
+
+INSERT INTO Employee (id,name,salary) values (100, 'shaswat', 2000);
+
+INSERT INTO Employee values (100, 'shaswat', 2000);
+
+INSERT INTO Employee (id,name) values (100, 'shaswat');
+
+INSERT INTO Employee (id,name,salary) values (100, 'shaswat', 2000),(101,'swaroop',3000);
+
+------------------------------------------------------------------------------------------------
+NULL : 
+
+NULL is not equal to blank values
+
+Select EmployeeName from Employee where EmployeeSalary is null; [EmployeeName is not included while data entry]
+
+Select EmployeeName from Employee where EmployeeSalary is NOT null;  
+
+------------------------------------------------------------------------------------------------
+UPDATE : 
+
+update Employee set EmployeeID = 100, EmployeeName = 'SDas', EmployeeSalary=5000 where EmployeeID = 103; 
+
+------------------------------------------------------------------------------------------------
+
+DELETE : 
+
+delete from Employee where EmployeeId = 104;
+
+delete from Employee; [ all the entries in the table will be deleted] 
+
+------------------------------------------------------------------------------------------------
+DROP : 
+
+DROP TABLE table_name;
+
+drop table Employee;
+
+------------------------------------------------------------------------------------------------
+
+LIMIT : 
+
+Select EmployeeName from Employee limit = 3;
+
+Select EmployeeName from Employee where name like 'das' limit 3;
+
+Select EmployeeName from Employee where name like 'das' order by EmployeeSalary DESC limit 3;
+
+SELECT EmployeeName FROM Employee ORDER BY EmployeeSalary DESC LIMIT 1 OFFSET 4;
+
+------------------------------------------------------------------------------------------------
+
+Aggregate functions : 
+
+MIN() : returns the smallest value in the column
+MAX() : returns the maximum value in the column
+COUNT() : returns the count of entire column
+SUM() : returns the sum of all entries
+AVG() : returns the average of all the entries
+
+select min(EmployeeSalary) from Employees;
+Output : min(EmployeeSalary) 
+         100
+          
+select min(EmployeeSalary) as MINIMUM from Employees;
+OutPut : 
+
+MINIMUM
+100
+
+select max(EmployeeSalary) from Employees;
+Output : max(EmployeeSalary) 
+         10000
+          
+select max(EmployeeSalary) as MAXIMUM from Employees;
+OutPut : 
+
+MAXIMUM
+10000
+
+select count(EmployeeSalary) from Employees;
+Output : count(EmployeeSalary) 
+         48
+          
+select count(EmployeeSalary) as COUNT from Employees;
+OutPut : 
+
+COUNT
+100
+
+select sum(EmployeeSalary) from Employees;
+Output : sum(EmployeeSalary) 
+         10023948934
+          
+select sum(EmployeeSalary) as SUM from Employees;
+OutPut : 
+
+SUM
+10023948934
+
+select avg(EmployeeSalary) from Employees;
+Output : avg(EmployeeSalary) 
+         345409
+          
+select avg(EmployeeSalary) as AVERAGE from Employees;
+OutPut : 
+
+AVERAGE
+345409
+
+select avg(EmployeeSalary) as AVERAGE from Employees where name like 'das';
+
+Table name : Category 
+ID + Name + Price
+1 + Mobile + 5000 
+
+1 + Mobile + 2000
+
+2 + Washing Machine  + 10000
+
+2 + Washing Machine + 20000
+
+3 + Laptop + 40000
+
+3 + Laptop + 50000
+
+Select min(Price) from Category group by ID;
+
+select count(Price) from Category where ID > 20;
+
+select count (disctinct price) from Category;
+
+select sum(price) from Category where ID = 1;
+
+select sum(price) from Category group by ID = 1;
+
+select avg(price) from Category group by ID = 1;
+
+select avg(price) from Category where ID =1;
+
+------------------------------------------------------------------------------------------------
+GROUP BY  : 
+ID + Name + City [Employee]
+Diff between where and group by 
+select count(*) from Employee where City = 'Hyderabad';
+Output : 
+count(*)
+50
+select city, count(*) from Employee group by city;
+Output : 
+Hyderabad 50
+Mumbai 70
+Pune 60
+
+select * from Category where Price > (select avg(price) from Category);
+select name, avg(Price) from Category group by ID;
+
+------------------------------------------------------------------------------------------------
+
+LIKE : 
+select * from Employee where Name like '%roop';
+select * from Employee where Name like 'roop%';
+
+select * from Employee where Name like 'roop_'; // represents only one character post the characters mentioned
+
+select * from Employee where Name like '%roop%'; // roop in middle, no matter how many characters we have before or after the mentioned characters
+
+select * from Employee where Name like 'Sw%as'; // will print all those entries having any character within the mentioned characters
+
+select * from Employee where Name like 'roop__%'; // will print only those entries having 2 characters compulsory at least after the characters mentioned 
+
+------------------------------------------------------------------------------------------------
+SQL JOIN : 
+
+// we can join two or more tables
+
+Employee salary Table : 
+EMPID + Name + Salary
+Employee Details Table : 
+EmployeeID + Age + City 
+
+select ES.Name, ED.Age, ED.City from Employee salary ES join Employee Details ED on ES.EMPID = ED.EmployeeID;
+- Employee salary equivalent to alias ES
+- Employee Details equivalent to alias ED
+- Join / Inner Join
+- Having one key common
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
