@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite" verbose="2">
+    <test preserve-order="true"
+          name="/home/rocky/Documents/Selenium/src/test/java/VerboseAttribute/VerboseTestClass.java">
+        <classes>
+            <class name="VerboseAttribute.VerboseTestClass">
+                <methods>
+                    <include name="titleTest"/>
+                    <include name="logoTest"/>
+                    <include name="elementVerification"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
